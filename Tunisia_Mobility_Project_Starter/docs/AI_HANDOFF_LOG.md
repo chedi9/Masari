@@ -189,3 +189,27 @@ Read `AGENTS.md`, the active `SDD_Tunisia_Mobility_Platform.md`, `docs/MASTER_RO
 ### Copy-ready next-agent prompt
 
 Review TUM-ENG-001 on branch `docs/code-audit-remediation`. Read `AGENTS.md`, the active SDD, `docs/CODE_AUDIT_REMEDIATION.md`, the current roadmap and this handoff. Run `npm run typecheck` from `Tunisia_Mobility_Project_Starter/apps/mobile/`; inspect the Android preview in French and Arabic; verify no sample journey cards or Explore route fixtures appear, report submission is disabled and never shows success, and the emergency disclaimer is clear. Fix only issues within TUM-ENG-001, rerun checks, update the roadmap and append a handoff entry. Do not connect unlicensed data, implement backend/report persistence, collect location, add paid services or claim Phase 0 exit.
+
+## 2026-11-26 — TUM-ENG-001 validation and roadmap consistency — Claude Code (Sonnet 5.5)
+- **Status:** PARTIAL — documentation fixed; ENG-001 validation FAILED (see below); Android review not performed.
+- **Goal:** Bring roadmap and agent rules in line with the repository, and run the pending ENG-001 typecheck.
+- **Work completed:**
+  - Ran the mobile typecheck on the merged `main` (Node v22.23.4, npm 10.9.9). `npm ci` and `npm install` both fail with ERESOLVE: `react-dom@19.3.1` (transitive) requires `react@^19.3.1`, while `apps/mobile/package.json` pins `react@19.2.3`.
+  - With `npm install --legacy-peer-deps` (local only; lockfile restored afterwards), `npm run typecheck` exits 2 with one error: `app/(tabs)/_layout.tsx(3,35): TS2307 Cannot find module 'react-native-safe-area-context'`. The package is imported directly but is not declared in `package.json`; it appears in the lockfile only as a transitive peer.
+  - `docs/MASTER_ROADMAP.md` (v0.8): rewrote CURRENT NEXT TODO to the typecheck fix plus Android review; replaced stale `docs/code-audit-remediation` branch references (merged via PR #1); changed TUM-P0-005 from DONE to REVIEW (desk research only, status PROPOSED, dependency P0-004 blocked); repaired the update-log table (blank line and two orphaned rows) and added this entry.
+  - `AGENTS.md`: baseline references changed from SDD/Register v0.3 filenames to the active `SDD_Tunisia_Mobility_Platform.md` (v0.8) and `Tunisia_Mobility_Decision_Register.md` (v0.7). No rules were changed.
+- **Files changed:** `docs/MASTER_ROADMAP.md`, `docs/AI_HANDOFF_LOG.md`, `AGENTS.md`.
+- **Tools/commands used:** git fetch/merge, `npm ci`, `npm install --legacy-peer-deps`, `npm run typecheck`, a one-off Python script for the roadmap edits. Committed directly to `main` on the owner's explicit instruction (26 Nov 2026).
+- **Validation and evidence:** Typecheck result as above (real output, exit 2). Android/Expo preview NOT RUN (no device or emulator in this environment). Python importers and routing prototypes NOT RUN. Document changes checked by diff.
+- **Decisions:** None. The P0-005 DONE-to-REVIEW change is a status correction for owner confirmation, not a product decision.
+- **Known risks or limitations:**
+  - ENG-001 cannot be marked DONE: the acceptance criterion "TypeScript check passes" is not met.
+  - `data/apps/mobile/` is a stale tracked copy of the pre-fix mobile app (its Journey, Explore, Reports and messages files differ from `apps/mobile/` and still contain the pre-remediation code). It is not referenced by the roadmap and should be removed or archived on owner approval.
+  - `commit_msg.txt` is a stray committed file.
+  - The v0.3 SDD and register exist as duplicates in `docs/archive/reference/` and `docs/archive/superseded/`; a parallel `gemini/` folder at the repository root has its own SDD, register and AGENTS.md. Neither was changed.
+  - TUM-P0-004 licensing remains BLOCKED; no dataset is cleared for public use.
+- **Next TODO:** TUM-ENG-001 — align mobile dependencies with Expo SDK 57 (`npx expo install --check`, declare `react-native-safe-area-context`), obtain a clean `npm ci`, re-run `npm run typecheck`, then perform the Android review in French and Arabic.
+- **Suggested next agent:** Mobile engineer with an Android device or emulator (Expo Go).
+
+### Copy-ready next-agent prompt
+Continue TUM-ENG-001 in `chedi9/Masari`. Read `Tunisia_Mobility_Project_Starter/AGENTS.md`, `docs/MASTER_ROADMAP.md` and the 2026-11-26 entry in `docs/AI_HANDOFF_LOG.md`. In `apps/mobile/`, fix the dependency problems found on 26 Nov: `react-native-safe-area-context` is imported by `app/(tabs)/_layout.tsx` but undeclared, and `npm ci` fails with ERESOLVE because of a react/react-dom peer conflict. Use `npx expo install --check` and keep versions Expo SDK 57-compatible; record the reason and license for any added dependency and do not switch package managers. Get a clean `npm ci`, run `npm run typecheck` and report the real output. Then review Journey, Explore and Reports on Android in French and Arabic and confirm no synthetic transport data, no fake report ID or success state, and the safety disclaimer is visible. Update only the roadmap and append to the handoff log. Do not change product decisions and do not use any paid service.

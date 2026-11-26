@@ -1,8 +1,8 @@
 # Tunisia Mobility Platform — Master Roadmap
 
-**Roadmap version:** 0.7 — multi-operator import scripts and routing verification  
+**Roadmap version:** 0.8 — ENG-001 typecheck evidence and roadmap consistency fixes  
 **Product baseline:** Active SDD v0.8 and Decision Register v0.7  
-**Date:** 20 November 2026  
+**Date:** 26 November 2026  
 **Owner:** Human product owner  
 **Cost rule:** Zero spend unless explicitly changed by the owner.
 
@@ -10,14 +10,14 @@
 
 ## CURRENT NEXT TODO
 
-**TUM-ENG-001 — Review implemented demo trust boundary and passenger-report safety changes.** Implementation is committed on `docs/code-audit-remediation`; review the changed Journey, Explore, Reports and FR/AR messages, run `npm run typecheck` from `apps/mobile/`, and perform a focused Android screen review. If checks pass, mark the task DONE; otherwise fix the reported issues and repeat validation. **Owner:** Product owner / mobile reviewer. **Priority:** P0. **Dependencies:** Current implementation on the audit PR branch. **Acceptance:** TypeScript check passes; synthetic transport fixtures cannot appear in Journey or Explore; no fake report ID or success state exists; submission remains disabled until a backend confirms persistence; safety limitation is explicit in French and Arabic. **Data boundary:** TUM-P0-004 remains blocked; no dataset is approved for public integration.
+**TUM-ENG-001 — Fix the failing mobile typecheck, then complete the Android screen review.** The ENG-001 changes are merged into `main` (PR #1). A typecheck run on 26 Nov 2026 (Node 22, `npm install --legacy-peer-deps`) failed with one error: `app/(tabs)/_layout.tsx` imports `react-native-safe-area-context`, which is not declared in `apps/mobile/package.json`. A plain `npm ci`/`npm install` also fails with ERESOLVE (`react-dom@19.3.1` requires `react@^19.3.1`; the app pins `react@19.2.3`). Resolve both with the Expo-compatible versions (`npx expo install --check`), re-run `npm run typecheck`, then perform a focused Android review of Journey, Explore and Reports in French and Arabic. **Owner:** Mobile engineer / product owner. **Priority:** P0. **Dependencies:** None. **Acceptance:** clean install without `--legacy-peer-deps`; `npm run typecheck` exits 0; synthetic transport fixtures cannot appear in Journey or Explore; no fake report ID or success state exists; submission stays disabled until a backend confirms persistence; safety limitation is explicit in French and Arabic. **Data boundary:** TUM-P0-004 remains blocked; no dataset is approved for public integration.
 
 ## Current project state
 
 - **Current phase:** Phase 0 — discovery and feasibility, with an owner-authorized data-independent mobile coding stream.
 - **Status marker:** **DISCOVERY IN PROGRESS**.
 - **Implementation gate:** Modular mobile UI, navigation, localization, accessibility and data-independent interactions may proceed with clearly labeled placeholders. Real transport records, service claims and production routing remain evidence-gated.
-- **Active engineering task:** TUM-ENG-001 — REVIEW; implementation committed to `docs/code-audit-remediation`, pending local typecheck and Android review.
+- **Active engineering task:** TUM-ENG-001 — REVIEW; merged into `main`; typecheck FAILED on 26 Nov 2026 (undeclared dependency and peer-dependency conflict); Android review not yet done.
 - **Phase 0 blocker:** `TUM-P0-004` remains blocked pending primary license evidence/owner action.
 - **Gate status:** **NOT APPROVED FOR EXIT**. TUM-P0-012 remains the formal gate-review task after blockers are addressed and owner review is obtained.
 - **Cost:** No paid services or APIs used for this task.
@@ -54,7 +54,7 @@ Read-only Greater Tunis rail feasibility pilot based only on verified SNCFT reco
 | TUM-P0-003 | Transport dataset inventory | P0 | PARTIAL | Data researcher | P0-002 | SNCFT archive profiled; TRANSTU/SNTRI/STS/SORETRAS download scripts created with progress indicators; owner to run locally. |
 | TUM-P0-003c | Multi-operator GTFS import | P0 | PARTIAL | Product owner + Antigravity | P0-003; P0-010 | Download and import TRANSTU, SNTRI, STS, SORETRAS, SRT Médenine GTFS. SRT Médenine imported (1,250 stops, 20 routes) and bus routing verified (Medenine ➔ Djerba). TRANSTU download pending. |
 | TUM-P0-004 | Data licensing and reuse audit | P0 | BLOCKED | Data/legal researcher | P0-003 | Audit recorded; exact terms/resource rights and direct-feed permission still needed. |
-| TUM-P0-005 | Map/geocoding/routing comparison | P0 | DONE | Mapping researcher / Antigravity | P0-002; P0-004 | Produced zero-cost evaluation report (`docs/research/TUM-P0-005_MAP_GEOCODING_ROUTING.md`) covering MapLibre + CartoDB tiles, Photon/Nominatim multilingual geocoding, and OSRM walking routes. |
+| TUM-P0-005 | Map/geocoding/routing comparison | P0 | REVIEW | Mapping researcher / Antigravity | P0-002; P0-004 | Produced zero-cost evaluation report (`docs/research/TUM-P0-005_MAP_GEOCODING_ROUTING.md`) covering MapLibre + CartoDB tiles, Photon/Nominatim multilingual geocoding, and OSRM walking routes. Desk research only; report status is PROPOSED. Tunisia coverage, Arabic/French quality, current terms and limits are unverified, and dependency P0-004 is blocked, so DONE is not yet supported. |
 | TUM-P0-006 | UX validation and Pro offline detail pack | P1 | BACKLOG | Product/UX designer | P0-001b; P0-005 | Device/RTL/accessibility validation and required offline decisions. |
 | TUM-P0-007 | Transport operations research | P1 | BACKLOG | Transport-data researcher | P0-003 | Branch/diversion/rural/taxi evidence handling. |
 | TUM-P0-008 | Privacy/security review plan | P0 | BACKLOG | Privacy/security reviewer | P0-001b | Review plan; no persistent location collection before qualified review. |
@@ -96,19 +96,18 @@ The source-code audit is recorded in `docs/CODE_AUDIT_REMEDIATION.md`. These eng
 |---|---|---|---|---|
 | 2026-11-17 | GitHub repository review | TUM-P0-012 | Prepared gate review; summarized evidence, blockers and proposed rail-only boundaries; owner approval not claimed. | Existing roadmap/handoff and research records. |
 | 2026-11-17 | GitHub research and repository tools | TUM-P0-004 | Added source-by-source licensing audit; retained OTL labels as unverified rights evidence; marked task blocked pending primary terms and owner action. | `docs/research/TUM-P0-004_DATA_LICENSE_AUDIT.md`; official catalog/license links. |
-
 | 2026-11-20 | Antigravity | TUM-P0-003c | Imported regional bus GTFS (SRT Médenine: 1,250 stops, 20 routes, 867 stop times) into SQLite (`srt_medenine.db`). Verified routing query engine: MEDENINE CENTRE ➔ HOUMET SOUK returns 4 direct departures (1h 55min, 10 intermediate stops). Multi-modal feasibility (Rail + Bus) proven. | `tools/data_pipeline/sources/tunisia_transport_data/srt_medenine/gtfs_2019-08-01.zip`, `data/processed/srt_medenine.db`; exit 0. |
 | 2026-11-20 | Antigravity | TUM-P0-003c | Created `download_and_import_transtu.py` with download progress, retry logic, and SQLite import. Re-verified SNCFT routing prototype (5 direct options Tunis Ville → Borj Cédria, 800 millimes). Dashboard and roadmap updated. | `tools/data_pipeline/sources/download_and_import_transtu.py`; routing output verified exit 0. |
+| 2026-11-20 | GPT-6 / GitHub repository review | TUM-ENG-AUDIT | Added a source-code audit remediation plan and a bounded engineering backlog. Corrected the roadmap's current next action and clarified that prior local route-query results are historical prototype evidence, not live service verification. | `docs/CODE_AUDIT_REMEDIATION.md`; static GitHub source inspection only; no code/runtime tests. |
+| 2026-11-20 | GPT-6 / GitHub repository tools | TUM-ENG-001 | Removed synthetic journey results and Explore sample routes; disabled simulated passenger-report submission; added explicit FR/AR availability and non-emergency disclaimers. Status REVIEW pending local validation. | JourneyHomeScreen.tsx; TransitExplorerScreen.tsx; PassengerReportsScreen.tsx; messages.ts; static source verification only. |
+| 2026-11-26 | Claude Code (Sonnet 5.5) | TUM-ENG-001 / roadmap | Ran mobile validation: `npm ci` and `npm install` fail with ERESOLVE; with `--legacy-peer-deps`, `npm run typecheck` exits 2 with one error (undeclared `react-native-safe-area-context`). Reset TUM-P0-005 DONE to REVIEW, corrected stale branch references, repaired this log table, updated AGENTS.md baseline. | Command output recorded in `docs/AI_HANDOFF_LOG.md` (2026-11-26 entry). |
 
 ## Current task state
 
-- **Active task:** TUM-ENG-001 — REVIEW; implementation is committed to `docs/code-audit-remediation` and awaits local validation.
-- **Engineering next TODO:** Run `npm run typecheck` from `Tunisia_Mobility_Project_Starter/apps/mobile/` and verify Journey/Explore/Reports in an Android preview. Mark DONE only after those checks pass.
+- **Active task:** TUM-ENG-001 — REVIEW; merged into `main`. Typecheck failed on 26 Nov 2026; Android review pending.
+- **Engineering next TODO:** Declare/align the mobile dependencies (`react-native-safe-area-context`, react/react-dom versions) with Expo SDK 57, get a clean `npm ci`, re-run `npm run typecheck` from `Tunisia_Mobility_Project_Starter/apps/mobile/`, then verify Journey/Explore/Reports in an Android preview. Mark DONE only after both pass.
 - **Phase 0 next gate:** TUM-P0-012 remains in REVIEW; Phase 0 exit is not approved. TUM-P0-004 licensing remains BLOCKED.
 - **Data import follow-up:** TUM-P0-003c remains PARTIAL. The TRANSTU download/import still requires a successful, reproducible local run against a verified source. Do not treat the downloader script or an old local archive as proof of current service.
 - **Historical prototype evidence only:** Previous local query runs were recorded for SNCFT Banlieue Sud, SNCFT Sahel Metro, SRT Médenine and a synthesized RFR feed. These results demonstrate that prototype queries ran against those particular local datasets; they do not establish current timetables, live services, national coverage, legal clearance or a production multimodal router.
 - **Validation evidence:** See dated TUM-P0-003c/TUM-P0-010 handoff entries and the source-specific dataset inventory. Re-run all checks against the actual local database versions before relying on them.
 
-
-| 2026-11-20 | GPT-6 / GitHub repository review | TUM-ENG-AUDIT | Added a source-code audit remediation plan and a bounded engineering backlog. Corrected the roadmap's current next action and clarified that prior local route-query results are historical prototype evidence, not live service verification. | `docs/CODE_AUDIT_REMEDIATION.md`; static GitHub source inspection only; no code/runtime tests. |
-| 2026-11-20 | GPT-6 / GitHub repository tools | TUM-ENG-001 | Removed synthetic journey results and Explore sample routes; disabled simulated passenger-report submission; added explicit FR/AR availability and non-emergency disclaimers. Status REVIEW pending local validation. | JourneyHomeScreen.tsx; TransitExplorerScreen.tsx; PassengerReportsScreen.tsx; messages.ts; static source verification only. |
