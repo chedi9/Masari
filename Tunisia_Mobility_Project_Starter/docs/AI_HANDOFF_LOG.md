@@ -237,3 +237,21 @@ Continue TUM-ENG-001 in `chedi9/Masari`. Read `Tunisia_Mobility_Project_Starter/
 
 ### Copy-ready next-agent prompt
 Read `Tunisia_Mobility_Project_Starter/AGENTS.md`, `docs/MASTER_ROADMAP.md` and the two 2026-11-26 entries in `docs/AI_HANDOFF_LOG.md`. The active baseline is SDD v0.9 and Decision Register v0.8; SDD section 34 holds PROPOSED items that are not requirements until the owner approves them. Passenger-report classification is D-30 (formerly cited as D-06); D-06 means journey preferences. Continue with TUM-ENG-001 as described in the earlier 2026-11-26 entry, and do not implement or cite any section 34 item as confirmed.
+
+## 2026-12-02 — TUM-ENG-001 dependency fix and stale copy removal — Claude Code (Sonnet 5.5)
+- **Status:** REVIEW NEEDED (dependency and typecheck part done; Android review NOT RUN).
+- **Goal:** Fix the mobile dependency conflict and failing typecheck found on 2026-11-26, and delete `data/apps/mobile/`, at the owner's instruction ("start on the TUM-ENG-001 dependency fix and delete data/apps/mobile/"). Committed directly to `main` as the owner asked earlier.
+- **Work completed:**
+  - `apps/mobile/package.json`: added `react-native-safe-area-context ~5.7.0` (imported by `app/(tabs)/_layout.tsx`), `react-native-screens ~4.26.0`, `expo-constants ~57.0.22`, `expo-linking ~57.0.13` (expo-router peers), `react-dom 19.2.3` (matches `react 19.2.3`); raised `expo-router` to `~57.0.29`. Versions taken from `node_modules/expo/bundledNativeModules.json` (Expo SDK 57).
+  - `apps/mobile/package-lock.json`: only `react-dom` 19.3.1→19.2.3, `react-native-safe-area-context` 5.11.1→5.7.0, `react-native-screens` 4.30.1→4.26.0 and `scheduler` 0.28.0→0.27.0 changed; no packages added. The lock change is intentional for this task.
+  - Deleted `data/` (only `data/apps/mobile/`, 16 tracked files): a stale pre-fix copy with fake-data screens. `diff -rq` against `apps/mobile` showed nothing unique; no code or docs reference it except historical log entries. Recoverable from commit `5f595c5`.
+- **Files changed:** `apps/mobile/package.json`, `apps/mobile/package-lock.json`, `data/apps/mobile/**` (deleted), `docs/MASTER_ROADMAP.md`, `docs/AI_HANDOFF_LOG.md`.
+- **Tools/commands used:** npm (`ci`, `install --package-lock-only`, `run typecheck`), node scripts to compare versions, `diff -rq`, `git rm -r`, Python script with exact-match assertions for roadmap edits.
+- **Validation and evidence:** In a clean scratch copy and in place: `npm ci` exit 0 (no `--legacy-peer-deps`), `npm run typecheck` (`tsc --noEmit`) exit 0. Every declared dependency matches Expo SDK 57's bundled list. `npx expo install --check` crashed with a stack trace (exit 1, cause not investigated), so Expo's own check is NOT RUN. Android/Expo Go review in French and Arabic: NOT RUN (no device or emulator). `npm audit` reports advisories; not triaged.
+- **Decisions:** None. Dependency versions follow the approved D-45 (Expo/React Native) choice.
+- **Known risks or limitations:** ENG-001 cannot be DONE until the Android review passes. `commit_msg.txt` and duplicate v0.3 copies in `docs/archive/reference/` remain. `npm audit` findings are untriaged.
+- **Next TODO:** TUM-ENG-001 — Android (Expo Go) review of Journey, Explore and Reports in French and Arabic against the acceptance criteria.
+- **Suggested next agent:** Mobile engineer or the product owner with an Android device or emulator.
+
+### Copy-ready next-agent prompt
+Read `Tunisia_Mobility_Project_Starter/AGENTS.md`, `docs/MASTER_ROADMAP.md` and the 2026-12-02 entry in `docs/AI_HANDOFF_LOG.md`. In `apps/mobile/` run `npm ci`, `npm run typecheck`, then `npx expo start` and open the app on an Android device or emulator in French and Arabic (RTL). Check that Journey and Explore show no synthetic transport data, Reports has no fake ID or success state and submission is disabled, and the safety limitation is explicit in both languages. Record the result in the roadmap and append a handoff entry. Do not change the lockfile unless a dependency fix is required.

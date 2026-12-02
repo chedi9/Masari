@@ -1,8 +1,8 @@
 # Tunisia Mobility Platform — Master Roadmap
 
-**Roadmap version:** 0.9 — SDD v0.9 baseline; stale `gemini/` copy removed  
+**Roadmap version:** 0.10 — ENG-001 dependency fix; stale `data/apps/mobile/` removed  
 **Product baseline:** Active SDD v0.9 and Decision Register v0.8  
-**Date:** 26 November 2026  
+**Date:** 2 December 2026  
 **Owner:** Human product owner  
 **Cost rule:** Zero spend unless explicitly changed by the owner.
 
@@ -10,14 +10,14 @@
 
 ## CURRENT NEXT TODO
 
-**TUM-ENG-001 — Fix the failing mobile typecheck, then complete the Android screen review.** The ENG-001 changes are merged into `main` (PR #1). A typecheck run on 26 Nov 2026 (Node 22, `npm install --legacy-peer-deps`) failed with one error: `app/(tabs)/_layout.tsx` imports `react-native-safe-area-context`, which is not declared in `apps/mobile/package.json`. A plain `npm ci`/`npm install` also fails with ERESOLVE (`react-dom@19.3.1` requires `react@^19.3.1`; the app pins `react@19.2.3`). Resolve both with the Expo-compatible versions (`npx expo install --check`), re-run `npm run typecheck`, then perform a focused Android review of Journey, Explore and Reports in French and Arabic. **Owner:** Mobile engineer / product owner. **Priority:** P0. **Dependencies:** None. **Acceptance:** clean install without `--legacy-peer-deps`; `npm run typecheck` exits 0; synthetic transport fixtures cannot appear in Journey or Explore; no fake report ID or success state exists; submission stays disabled until a backend confirms persistence; safety limitation is explicit in French and Arabic. **Data boundary:** TUM-P0-004 remains blocked; no dataset is approved for public integration.
+**TUM-ENG-001 — Complete the focused Android screen review.** Dependency fix done on 2 Dec 2026: `apps/mobile/package.json` now declares `react-native-safe-area-context ~5.7.0`, `react-native-screens ~4.26.0`, `expo-constants ~57.0.22`, `expo-linking ~57.0.13`, `react-dom 19.2.3` (matches `react`) and `expo-router ~57.0.29`, all aligned with Expo SDK 57's `bundledNativeModules.json`. Clean `npm ci` (no `--legacy-peer-deps`) exits 0 and `npm run typecheck` exits 0. Remaining: review Journey, Explore and Reports in French and Arabic on an Android device or emulator (Expo Go). **Owner:** Mobile engineer / product owner with a device. **Priority:** P0. **Dependencies:** None. **Acceptance:** synthetic transport fixtures cannot appear in Journey or Explore; no fake report ID or success state exists; submission stays disabled until a backend confirms persistence; safety limitation is explicit in French and Arabic. **Data boundary:** TUM-P0-004 remains blocked; no dataset is approved for public integration.
 
 ## Current project state
 
 - **Current phase:** Phase 0 — discovery and feasibility, with an owner-authorized data-independent mobile coding stream.
 - **Status marker:** **DISCOVERY IN PROGRESS**.
 - **Implementation gate:** Modular mobile UI, navigation, localization, accessibility and data-independent interactions may proceed with clearly labeled placeholders. Real transport records, service claims and production routing remain evidence-gated.
-- **Active engineering task:** TUM-ENG-001 — REVIEW; merged into `main`; typecheck FAILED on 26 Nov 2026 (undeclared dependency and peer-dependency conflict); Android review not yet done.
+- **Active engineering task:** TUM-ENG-001 — REVIEW; merged into `main`; clean `npm ci` and `npm run typecheck` pass (2 Dec 2026); Android FR/AR review NOT RUN.
 - **Phase 0 blocker:** `TUM-P0-004` remains blocked pending primary license evidence/owner action.
 - **Gate status:** **NOT APPROVED FOR EXIT**. TUM-P0-012 remains the formal gate-review task after blockers are addressed and owner review is obtained.
 - **Cost:** No paid services or APIs used for this task.
@@ -103,11 +103,12 @@ The source-code audit is recorded in `docs/CODE_AUDIT_REMEDIATION.md`. These eng
 | 2026-11-20 | GPT-6 / GitHub repository tools | TUM-ENG-001 | Removed synthetic journey results and Explore sample routes; disabled simulated passenger-report submission; added explicit FR/AR availability and non-emergency disclaimers. Status REVIEW pending local validation. | JourneyHomeScreen.tsx; TransitExplorerScreen.tsx; PassengerReportsScreen.tsx; messages.ts; static source verification only. |
 | 2026-11-26 | Claude Code (Sonnet 5.5) | TUM-ENG-001 / roadmap | Ran mobile validation: `npm ci` and `npm install` fail with ERESOLVE; with `--legacy-peer-deps`, `npm run typecheck` exits 2 with one error (undeclared `react-native-safe-area-context`). Reset TUM-P0-005 DONE to REVIEW, corrected stale branch references, repaired this log table, updated AGENTS.md baseline. | Command output recorded in `docs/AI_HANDOFF_LOG.md` (2026-11-26 entry). |
 | 2026-11-26 | Claude Code (Sonnet 5.5) | SDD v0.9 / baseline | Published SDD v0.9 (corrections plus section 34 PROPOSED items) and Decision Register v0.8 (canonical ID D-30 for report classification); archived SDD v0.8 and register v0.7 under `docs/archive/superseded/`; removed the duplicate `gemini/` folder; updated `AGENTS.md`, README, manifest and dashboard labels. | `docs/AI_HANDOFF_LOG.md` (2026-11-26 SDD v0.9 entry). |
+| 2026-12-02 | Claude Code (Sonnet 5.5) | TUM-ENG-001 | Fixed mobile dependencies for Expo SDK 57 (declared safe-area-context, screens, linking, constants, react-dom 19.2.3, expo-router ~57.0.29); lockfile updated (react-dom, safe-area-context, screens, scheduler only). `npm ci` exit 0, `npm run typecheck` exit 0. Removed stale `data/apps/mobile/` (16 files, no unique content). `npx expo install --check` crashed, so not used. | Command output in `docs/AI_HANDOFF_LOG.md` (2026-12-02 entry). |
 
 ## Current task state
 
-- **Active task:** TUM-ENG-001 — REVIEW; merged into `main`. Typecheck failed on 26 Nov 2026; Android review pending.
-- **Engineering next TODO:** Declare/align the mobile dependencies (`react-native-safe-area-context`, react/react-dom versions) with Expo SDK 57, get a clean `npm ci`, re-run `npm run typecheck` from `Tunisia_Mobility_Project_Starter/apps/mobile/`, then verify Journey/Explore/Reports in an Android preview. Mark DONE only after both pass.
+- **Active task:** TUM-ENG-001 — REVIEW; merged into `main`. Dependencies fixed, typecheck passes; Android review pending.
+- **Engineering next TODO:** Run the Android (Expo Go) review of Journey, Explore and Reports in French and Arabic from `Tunisia_Mobility_Project_Starter/apps/mobile/` (`npx expo start`) against the ENG-001 acceptance criteria. Mark DONE only after it passes.
 - **Phase 0 next gate:** TUM-P0-012 remains in REVIEW; Phase 0 exit is not approved. TUM-P0-004 licensing remains BLOCKED.
 - **Data import follow-up:** TUM-P0-003c remains PARTIAL. The TRANSTU download/import still requires a successful, reproducible local run against a verified source. Do not treat the downloader script or an old local archive as proof of current service.
 - **Historical prototype evidence only:** Previous local query runs were recorded for SNCFT Banlieue Sud, SNCFT Sahel Metro, SRT Médenine and a synthesized RFR feed. These results demonstrate that prototype queries ran against those particular local datasets; they do not establish current timetables, live services, national coverage, legal clearance or a production multimodal router.
