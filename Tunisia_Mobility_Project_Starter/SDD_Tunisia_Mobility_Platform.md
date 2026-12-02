@@ -1,14 +1,31 @@
 # Tunisia Mobility Platform — Software Design Document
 
 **Document ID:** TUM-SDD-001  
-**Version:** 0.8 — owner-authorized placeholder-based coding in parallel with data discovery
-**Date:** 3 November 2026  
+**Version:** 0.9 — consistency corrections and PROPOSED additions (drafted at the owner's instruction, 26 November 2026; section 34 awaits owner approval)
+**Date:** 26 November 2026 (v0.9); baseline owner decisions dated 3 November 2026  
 **Status:** Discovery in progress; working product baseline, not a final implementation contract  
 **Product name:** Tunisia Unified Mobility Platform (working name)
 
+## What changed in v0.9
+
+Section numbers are unchanged, so references such as §13.3 or §26.1 in the roadmap, audit and handoff records remain valid. Version 0.8 is archived at `docs/archive/superseded/SDD_v0.8_Tunisia_Mobility_Platform.md`.
+
+| Where | Change | Type |
+|---|---|---|
+| Header, §0, §24 | Version, date and revision history; v0.3/v0.1 wording in §0, §9.4 corrected to describe the document as amended through v0.9; authority wording no longer calls §32 authoritative | Correction |
+| §0, §0.1, §7.1, §12, §16 (FR-007), §21 (D-30), §32 (COM-01), Appendix C | Passenger-report classification (Option C) now carries the canonical ID **D-30**; it was cited as "D-06" in v0.5–v0.8, which collided with D-06 = journey preferences. Older records that say "D-06 report classification" mean D-30 | ID assignment (made when the owner approved the v0.9 plan on 26 November 2026; reversible) |
+| §21 (D-68) | Marked superseded by D-01 / UX-01 | Correction |
+| §22 | Duplicate heading removed; pointer to `AGENTS.md` added | Correction |
+| §26.1 | Removed "user-selected excluded modes" (contradicted D-06 preferences, §5.2, §10, §26.5) | Correction |
+| §13.1, §23 (task 5) | SNCFT status updated with the roadmap evidence (direct archive profiled; rights and freshness unverified) | Update |
+| §18 | Phase 0 heading reflects the 3 November 2026 UI exception; exit criteria aligned with §23 and `AGENTS.md` (rights verified) | Correction |
+| §12, §16 | Guest report access aligned with D-30 | Correction |
+| §33 | Brought up to date; defers to `AGENTS.md` and `docs/MASTER_ROADMAP.md` | Correction |
+| §34 (new) | Thirteen PROPOSED additions from the 26 November 2026 review. **None is a requirement until the owner approves it** | Proposal |
+
 ## Authority and decision handling
 
-This is the single current SDD. It consolidates the full v0.3 requirements with owner decisions and recommended defaults explicitly authorized on 3 November 2026. The current decision tables supersede conflicting status labels in retained historical text. Legal, factual and validation-dependent details remain TBD; no measurements, data sources, provider performance or legal findings are invented. Passenger-report classification D-06 is confirmed as feature-based Option C per the owner's latest instruction: basic reports and critical safety reporting remain accessible to guests, while advanced evidence/history features require an account. The v0.3 register's D-06 journey preferences remain confirmed separately; preserve both contextual IDs pending canonical ID assignment.
+This is the single current SDD. It consolidates the full v0.3 requirements with owner decisions and recommended defaults explicitly authorized on 3 November 2026. The current decision tables supersede conflicting status labels in retained historical text. Legal, factual and validation-dependent details remain TBD; no measurements, data sources, provider performance or legal findings are invented. Passenger-report classification is confirmed as feature-based Option C and now carries the canonical ID **D-30** (cited as "D-06" in v0.5–v0.8): basic reports and critical safety reporting remain accessible to guests, while advanced evidence/history features require an account. **D-06** denotes passenger-adjustable journey preferences (budget, time and walking distance), as in the v0.3 register.
 
 ## Current owner-approved decisions
 
@@ -33,9 +50,9 @@ This is the single current SDD. It consolidates the full v0.3 requirements with 
 | D-56 operator portal | Read-only first; managed capabilities after partnerships | Confirmed phased direction; scope TBD. |
 | D-57 retention | Privacy assessment and qualified Tunisian legal review before collection | Process confirmed; retention periods TBD. |
 | D-60 security | Staged baseline, threat modeling/code review, independent pre-launch penetration test | Confirmed direction; specialist release gates TBD. |
-| D-06 report classification | Feature-based split (Option C) | Confirmed by the owner on 3 November 2026: basic reports and critical safety reporting are guest-accessible; advanced evidence/history requires an account. Detailed categories and moderation workflow still require specification. |
+| D-30 report classification (cited as D-06 in v0.5–v0.8) | Feature-based split (Option C) | Confirmed by the owner on 3 November 2026: basic reports and critical safety reporting are guest-accessible; advanced evidence/history requires an account. Detailed categories and moderation workflow still require specification. |
 
-The v0.3 SDD body follows, with this table and section 32 authoritative wherever older statements conflict. The owner also authorized recommended defaults for the home screen (journey-first), accessibility (accessible-by-default), rural transport (verified service patterns only), and taxi availability (no unsupported current-availability claims). On 3 November 2026, the owner authorized modular application coding to proceed in parallel with transport-data research, using conspicuously labeled placeholder/demo states where evidence is unavailable. This does not authorize invented route, stop, timetable, fare, availability or coverage claims; real transport integrations and production rollout remain subject to data provenance, licensing, validation and the Phase 0 review. The visual palette remains exploratory, not an approved brand system.
+The consolidated body below retains the v0.3 requirements; this table, section 0.1 and the Decision Register are authoritative wherever older statements conflict. Section 32 is historical evidence only. The owner also authorized recommended defaults for the home screen (journey-first), accessibility (accessible-by-default), rural transport (verified service patterns only), and taxi availability (no unsupported current-availability claims). On 3 November 2026, the owner authorized modular application coding to proceed in parallel with transport-data research, using conspicuously labeled placeholder/demo states where evidence is unavailable. This does not authorize invented route, stop, timetable, fare, availability or coverage claims; real transport integrations and production rollout remain subject to data provenance, licensing, validation and the Phase 0 review. The visual palette remains exploratory, not an approved brand system.
 
 ## Owner-approved execution exception — 3 November 2026
 
@@ -48,7 +65,7 @@ The v0.3 SDD body follows, with this table and section 32 authoritative wherever
 ---
 ## 0. How to use this document
 
-This is the consolidated v0.3 SDD, built from v0.1, v0.2 and the product-owner responses to the 71-question discovery questionnaire. It records confirmed product direction, proposes a system shape, and identifies decisions that must be resolved before production implementation.
+This is the consolidated SDD. Its body derives from v0.3 (built from v0.1, v0.2 and the product-owner responses to the 71-question discovery questionnaire) and has been amended through v0.9; see section 24. It records confirmed product direction, proposes a system shape, and identifies decisions that must be resolved before production implementation.
 
 The document is intentionally explicit about uncertainty. Coding agents must not convert an assumption into a fact, fabricate transport schedules, imply live GPS when none exists, or silently choose an unresolved product decision.
 
@@ -84,7 +101,7 @@ The following decisions were explicitly selected or stated by the product owner.
 | Initial transport priorities | Buses and metro first | Confirmed priority; other modes remain in the domain model and activate progressively |
 | Transport rollout | Represent all transport categories; activate each mode/area using its own requirements and verified data | Confirmed; exact activation thresholds TBD |
 | Data strategy | Hybrid official data, community reports, voluntary GPS and operator integrations when available | Confirmed |
-| Accounts | Guest-first; basic and critical safety reports are guest-accessible; advanced evidence/history is account-based | Confirmed under D-06; detailed workflows remain to be specified. |
+| Accounts | Guest-first; basic and critical safety reports are guest-accessible; advanced evidence/history is account-based | Confirmed under D-30 (cited as D-06 in v0.5–v0.8); detailed workflows remain to be specified. |
 | Launch languages | Arabic and French | Confirmed; English may be added later, timing TBD |
 | Visual direction | Hybrid editorial identity + technical sophistication + approachable UX | Confirmed at direction level; exact identity and design tokens TBD |
 | Home screen | Journey-first working default: journey search, nearby validated transport and relevant alerts; no location permission required | Confirmed working direction; detailed hierarchy needs UX validation |
@@ -480,7 +497,7 @@ Expired observations remain in historical analytics if retention policy allows, 
 
 ## 7.1 Contribution types
 
-All listed contribution types are activated progressively as their data, moderation and verification requirements are met. The existing partial guest/account direction is recorded in the current overlay; report categories and the detailed boundary remain TBD under D-06.
+All listed contribution types are activated progressively as their data, moderation and verification requirements are met. The guest/account boundary is confirmed as feature-based Option C (D-30); report categories, the safety-report requirements (section 34, P-05) and the moderation workflow remain TBD.
 
 - Confirm vehicle arrival/departure at a stop.
 - Report that a vehicle passed without stopping.
@@ -678,7 +695,7 @@ Initial deployment should use:
 - Object storage for raw data imports and versioned source snapshots.
 - Separate admin access and authorization roles.
 
-No provider-specific infrastructure is finalized in v0.1.
+No provider-specific infrastructure is finalized as of v0.9.
 
 ## 9.5 Owner-confirmed stack baseline and remaining choices
 
@@ -880,8 +897,8 @@ All APIs are versioned under `/api/v1`. JSON is the default response format. All
 | GET | `/api/v1/routes/{routeId}/departures` | Published/observed departure information | Guest |
 | POST | `/api/v1/journeys/search` | Multimodal journey search | Guest |
 | GET | `/api/v1/journeys/{optionId}` | Journey option detail | Guest/session owner |
-| POST | `/api/v1/reports` | Submit passenger report | Auth or controlled guest token; policy TBD |
-| POST | `/api/v1/reports/{reportId}/confirmations` | Confirm/dispute a report | Auth or controlled guest token; policy TBD |
+| POST | `/api/v1/reports` | Submit passenger report | Controlled guest token for basic and critical safety reports; account for advanced evidence/history (D-30); abuse-control policy TBD |
+| POST | `/api/v1/reports/{reportId}/confirmations` | Confirm/dispute a report | Controlled guest token or account; independence and abuse-control policy TBD (a guest and the original reporter never count as independent confirmations) |
 | POST | `/api/v1/contributions/schedule-corrections` | Suggest schedule/route/stop correction | Auth |
 | POST | `/api/v1/trip-contributions/sessions` | Start opt-in trip contribution | Auth + current consent |
 | POST | `/api/v1/trip-contributions/sessions/{id}/observations` | Submit location observation | Auth + active session |
@@ -915,7 +932,7 @@ The following public catalogue entries are useful starting points, not proof tha
 |---|---|---|
 | TRANSTU GTFS | Dataset describes planned bus, metro and TGM schedules/routes/stations; listed as modified 25 January 2026; OTL licence shown | Candidate static timetable/route import for Greater Tunis; validate actual ZIP, completeness, service dates and licence conditions |
 | SNTRI bus schedules | CSV and XLSX schedule resources listed; dataset modified 25 January 2026; OTL licence shown | Candidate intercity bus timetable input; validate fields, geographic completeness and update process |
-| SNCFT GTFS | A SNCFT rail GTFS catalogue entry exists, but the page currently states that the dataset is empty | Do not depend on SNCFT GTFS until a usable file/feed is obtained and validated |
+| SNCFT GTFS | A SNCFT rail GTFS catalogue entry exists, but the page currently states that the dataset is empty | Do not depend on SNCFT GTFS until a usable file/feed is obtained and validated. **Update (roadmap v0.8):** a direct SNCFT GTFS archive was obtained and profiled (24.39 MB; Spring 2021 version D; service dates through 2021-06-30). Its reuse rights are unverified (TUM-P0-004) and it is historical, so the dependency stays blocked |
 | National stop reference | Dataset describes national land-transport stops including bus, train, taxi and louage, with coordinates and selected facilities; listed modified 10 March 2026 | Candidate national stop reference; verify coverage, field quality, access and attribution requirements |
 | Irregular/shared transport listing | Catalogue describes louage (blue-band), rural transport and taxi collectif route/approval information for some governorates | Useful seed/reference information only; do not interpret it as complete passenger timetables or all-country service availability |
 | SAEIV procurement | A public tender dated 20 October 2026 concerns acquiring/implementing an operations assistance and passenger information system for national/regional land transport companies | Monitor as a potential future integration opportunity; procurement notice does not prove deployment or feed availability |
@@ -1056,7 +1073,7 @@ Track service-level indicators without collecting unnecessary passenger data:
 | FR-004 | Economic / Fastest / Balanced options | MUST | Given at least two feasible alternatives, then the result set explains cost, duration, transfers, walking and confidence for each available ranking |
 | FR-005 | Scheduled vs live distinction | MUST | Given a stop or route, when information is shown, then each result has evidence class and last-updated time |
 | FR-006 | Stop and route detail | MUST | Given a known stop/route, then name, location, served services and available schedule/observations are displayed |
-| FR-007 | Passenger service reports | SHOULD | Given an authenticated/eligible reporter, when they submit a valid event, then it is stored as pending observation and not automatically treated as official truth |
+| FR-007 | Passenger service reports | SHOULD | Given a guest (basic and critical safety reports) or an authenticated user (advanced evidence/history), per D-30, when they submit a valid event, then it is stored as pending observation and not automatically treated as official truth |
 | FR-008 | Report confirmation/dispute | SHOULD | Given a report, when independent users confirm or dispute it, then verification state and confidence are recalculated with audit history |
 | FR-009 | Schedule/stop correction proposals | SHOULD | Given a contributor, when they suggest a correction, then the existing official/source record remains unchanged until review/publication |
 | FR-010 | Trip-scoped GPS contribution | SHOULD | Given explicit consent and an active session, when location observations are submitted, then they are tied to the session and can be stopped/revoked |
@@ -1099,7 +1116,7 @@ Admin actions that affect public transport facts, fares, rewards or user consent
 
 # 18. Delivery roadmap
 
-## Phase 0 — Discovery and feasibility (before implementation)
+## Phase 0 — Discovery and feasibility (before production implementation; the 3 November 2026 exception permits data-independent UI work)
 
 Deliverables:
 - Evaluate the four confirmed rollout areas using measurable transport-data quality, passenger demand, operator cooperation and field validation. Keep the network model multi-city from day one.
@@ -1114,7 +1131,7 @@ Deliverables:
 - Define advertising guardrails, but do not integrate ads into the MVP. Advertising readiness depends on sufficient transport coverage and passenger trust.
 - Define the Pro offline entitlement and commercial terms before implementation; the user has selected full offline functionality as a Pro-plan benefit, but exact plan terms remain TBD.
 
-Exit criteria: a validated pilot dataset and a feasible end-to-end journey-planning prototype using real, attributed data.
+Exit criteria: a validated pilot dataset and a feasible end-to-end journey-planning prototype using real, attributed data whose reuse rights have been verified (TUM-P0-004), with the pilot scope reviewed by the owner. This matches section 23 and `AGENTS.md`.
 
 ## Phase 1 — Transport foundation MVP
 
@@ -1290,7 +1307,7 @@ The register below preserves the original product-owner questionnaire submission
 | D-27 | Live vehicle labels | Every position must show confidence and source | Define public confidence vocabulary and suppression thresholds |
 | D-28 | Arrival prediction display | Range, confidence and source selected | Validate prediction error by mode/region before publishing estimates |
 | D-29 | Stale/conflicting observations | Expiry, confidence decay and moderation selected | Configure per-source/per-mode policies and human escalation criteria |
-| D-30 | Guest/basic versus advanced contribution boundary | Basic reports guest; advanced contributions require account | Classify report types and define guest abuse controls |
+| D-30 | Guest/basic versus advanced contribution boundary (passenger-report classification; cited as D-06 in v0.5–v0.8) | Confirmed feature-based Option C: basic and critical safety reports guest-accessible; advanced evidence/history requires an account | Specify report categories, the safety-report requirements (section 34, P-05) and guest abuse controls |
 | D-31 | Contribution activation | All contribution types progressively enabled | Define per-type rollout gates, dependencies and moderation coverage |
 | D-32 | Contribution verification | Combine reports, GPS and official data | Define independent evidence rules and confidence thresholds; retain each source separately |
 | D-33 | Reward model | Mixed gamification and partner benefits selected | Define ledger, points/levels and partner approval process; reward values TBD |
@@ -1328,15 +1345,14 @@ The register below preserves the original product-owner questionnaire submission
 | D-65 | Success metrics | Balanced usage/trust/coverage/community dashboard selected | Define metric formulas, privacy-safe aggregation and target baselines |
 | D-66 | Field testing | Structured journey/disruption/GPS/offline testing selected | Produce field protocols and labeled ground-truth datasets |
 | D-67 | City expansion | Phased by demand, operator cooperation and readiness selected | Define stage gates and city onboarding checklist |
-| D-68 | Initial city names | Not provided in the custom UX-01 answer | Obtain city candidates from the product owner; do not infer them from the estimated location |
+| D-68 | Initial city names | Superseded: resolved by D-01 / UX-01 (Greater Tunis → Sousse → Monastir → Sfax) | None; area readiness evidence is tracked in TUM-P0-002/003 |
 | D-69 | Pro commercial model | Pro plan direction stated; paid mechanics not specified | Confirm price, billing frequency, trial/refund terms and whether Pro contains any benefit beyond offline use |
 
 ---
 
 # 22. Instructions to coding AI agents
----
 
-# 22. Instructions to coding AI agents
+In this repository the operative agent rules are in `AGENTS.md`; this section is retained for numbering and must not diverge from it. If they differ, `AGENTS.md` and the owner's latest instruction govern.
 
 The following rules apply to every coding agent working on this repository.
 
@@ -1380,7 +1396,7 @@ Tasks:
 2. Download and profile SNTRI CSV/XLSX timetable resources; document schema, coverage, data anomalies and update date.
 3. Download and profile the national stop reference; map stop types and coverage to internal categories.
 4. Profile the irregular/shared transport dataset; identify exactly which governorates, routes and service categories it covers.
-5. Confirm that the SNCFT GTFS catalogue file is empty or obtain a valid source; record the outcome.
+5. Confirm that the SNCFT GTFS catalogue file is empty or obtain a valid source; record the outcome. (Outcome so far, per the roadmap: a direct SNCFT archive was obtained and profiled; its rights and freshness remain unverified.)
 6. Build a small normalized pilot database and import report.
 7. Run a routing-engine proof of concept over the validated pilot network.
 8. Test one known local trip end-to-end with manually verified origin, destination, route, transfer and schedule.
@@ -1402,6 +1418,7 @@ Tasks:
 | 0.6 | 3 November 2026 | Corrected D-06 passenger-report classification to TBD per current task instruction; retained the prior partial guest/basic versus account/advanced direction and marked Option C as recommendation only. |
 | 0.7 | 3 November 2026 | Updated D-06 to confirmed feature-based Option C per the owner's latest explicit selection; discovery and Phase 0 gate remain open. |
 | 0.8 | 3 November 2026 | Recorded the owner's approval to build modular, data-independent application UI in parallel with transport-data research using conspicuous placeholders; retained provenance, licensing, production-integration and rollout gates. |
+| 0.9 | 26 November 2026 | Consistency corrections (duplicate §22, §26.1 excluded modes, D-68, stale v0.1/v0.3/v0.5 wording, circular authority wording, SNCFT status, Phase 0 exit wording); canonical ID D-30 assigned to passenger-report classification; new section 34 with thirteen PROPOSED additions awaiting owner approval. No version 0.4 was issued. v0.8 archived under `docs/archive/superseded/`. |
 
 ---
 
@@ -1538,7 +1555,7 @@ A candidate journey must be evaluated for:
 - Minimum transfer time and validated pedestrian connection.
 - Mode-specific operating rules.
 - Data freshness and availability state.
-- User-selected excluded modes and hard constraints.
+- Hard constraints derived from the confirmed passenger preferences (budget, time and walking distance). Passengers cannot exclude modes unless a later decision adds that control.
 
 The engine must not join two nearby stops unless a valid pedestrian/transfer connector exists. It must not assume a shared-transport service has a fixed timetable if the source only supports an approximate operating pattern.
 
@@ -1852,7 +1869,7 @@ Completed before this questionnaire; see section 0.1. No need to ask these quest
 
 | ID | Question | Recorded answer | Status / remaining detail |
 |---|---|---|---|
-| COM-01 | Guest reports | Basic reports and critical safety reporting are guest-accessible; advanced evidence/history requires an account | Confirmed feature-based Option C under D-06; detailed moderation and escalation remain to be specified |
+| COM-01 | Guest reports | Basic reports and critical safety reporting are guest-accessible; advanced evidence/history requires an account | Confirmed feature-based Option C under D-30 (cited as D-06 in v0.5–v0.8); detailed moderation and escalation remain to be specified |
 | COM-02 | Contribution types | All contribution types, activated progressively | Confirmed |
 | COM-03 | Report verification | Combine reports with GPS and official data | Confirmed; thresholds/independence rules TBD |
 | COM-04 | Reward model | Mixed gamification and partner rewards | Confirmed; points/partners/budget TBD |
@@ -1938,17 +1955,17 @@ The current working defaults are recorded in the active Decision Register. Older
 
 # 33. New-chat handoff instructions
 
-The next chat should treat this document as the consolidated project baseline at version 0.5. It should:
+A new session should treat this document as the consolidated project baseline at the version in its header. In this repository, `AGENTS.md` and `docs/MASTER_ROADMAP.md` define the operating procedure and the next task; the list below is retained for numbering and must not override them. A new session should:
 
 1. Read the entire SDD before proposing implementation.
 2. Treat section 0.1 and section 32 as the authoritative record of confirmed answers and unresolved decisions.
 3. Do not re-ask the completed Round 1 foundation questions or the 71 questionnaire questions already answered.
 4. Preserve the evidence/legal TBD list in section 32.1; do not reopen resolved owner-directed defaults without owner instruction.
-5. Continue with `TUM-P0-003` by inspecting public candidate dataset files for Greater Tunis → Sousse → Monastir → Sfax. TUM-P0-002 is a preliminary desk review; no area is certified ready.
+5. Take the next task from `docs/MASTER_ROADMAP.md` (CURRENT NEXT TODO). TUM-P0-002 is a preliminary desk review; no area is certified ready.
 6. Validate confirmed technical directions with evidence and ADRs; keep any new recommendations separate and awaiting owner approval.
 7. Keep offline functionality under the Pro-plan direction, but do not invent plan pricing, billing mechanics or the offline feature matrix.
 8. Keep transport truth, source provenance, privacy, data quality and the advertising/ranking firewall as non-negotiable requirements.
-9. Do not start coding or lock the technology stack until feasibility and decision gates are satisfied.
+9. Do not lock provider or stack choices beyond the confirmed directions until feasibility and decision gates are satisfied; data-independent UI work is permitted under the 3 November 2026 exception.
 10. Update this SDD, decision register and revision history whenever the product owner makes new decisions.
 
 The first task in the next chat is to continue from the unresolved decision list, not repeat discovery from zero. The initial areas and rollout order are explicit owner decisions; actual service coverage must still be verified.
@@ -1964,7 +1981,7 @@ The first task in the next chat is to continue from the unresolved decision list
 | DEC-003 | Daily commuter and occasional traveller audiences | Confirmed |
 | DEC-004 | All transport modes represented; progressive activation | Confirmed; buses and metro have initial priority |
 | DEC-005 | Hybrid official/community/opt-in GPS/operator data approach | Confirmed |
-| DEC-006 | Guest-first passenger access | Confirmed; basic and critical safety reports are guest-accessible; advanced evidence/history requires an account (D-06). |
+| DEC-006 | Guest-first passenger access | Confirmed; basic and critical safety reports are guest-accessible; advanced evidence/history requires an account (D-30; cited as D-06 in v0.5–v0.8). |
 | DEC-007 | Arabic and French at launch; English later | Confirmed |
 | DEC-008 | Editorial + technical + approachable design direction | Confirmed; visual tokens TBD |
 | DEC-009 | Owner-confirmed starting technology baseline | React Native/Expo/TypeScript, FastAPI, PostgreSQL/PostGIS and SQLite packages; validate through Phase 0 ADRs |
@@ -1982,7 +1999,7 @@ The first task in the next chat is to continue from the unresolved decision list
 | DEC-021 | Transport operations and activation are mode-specific | Confirmed; verified rural service-pattern default, detailed thresholds and regional data validation remain |
 | DEC-022 | Confidence-based reconciliation and confidence/source labels | Confirmed; formulas/thresholds TBD |
 | DEC-023 | Optional automatic trip detection with explicit consent and privacy dashboard | Confirmed direction; implementation/legal review required |
-| DEC-024 | Passenger-report classification | Confirmed feature-based Option C; see D-06 boundaries above. |
+| DEC-024 | Passenger-report classification | Confirmed feature-based Option C; see D-30 boundaries above (cited as D-06 in v0.5–v0.8). |
 | DEC-025 | Separate community leaderboard categories | Confirmed; privacy/ranking rules TBD |
 | DEC-026 | Referral reward after first completed journey search | Confirmed; validation and anti-fraud definitions TBD |
 | DEC-027 | Advertising formats/placements direction and ranking firewall | Confirmed; exact formats/surfaces/caps TBD |
@@ -2000,4 +2017,23 @@ The first task in the next chat is to continue from the unresolved decision list
 - **Vehicle hypothesis:** a system-generated candidate identity/trajectory inferred from observations; it is not an operator vehicle ID unless linked to an authoritative source.
 - **Advertising firewall:** the technical and policy separation that prevents commercial promotion from changing transport facts, route feasibility or journey rankings.
 
+# 34. v0.9 proposals (PROPOSED — not approved)
+
+**Status: PROPOSED.** Nothing in this section is a confirmed decision or a requirement until the owner approves it and it is moved into the relevant section and the Decision Register. Source: review of SDD v0.8 on 26 November 2026 and the 20 November 2026 code audit (`docs/CODE_AUDIT_REMEDIATION.md`). Legal points below are items for qualified counsel to confirm, not legal findings.
+
+| ID | Area (section) | Gap in v0.8 | Proposal | Owner decision needed |
+|---|---|---|---|---|
+| P-01 | Evidence vocabulary (§5.4, §6.1) | Two vocabularies with no mapping; official static facts (fares, stop reference) and curated corrections have no UI label | Add `PUBLISHED` (official static facts) and `CURATED` (admin-approved corrections) to the §5.4 labels and publish a table mapping each §6.1 class to its label(s) | Approve vocabulary |
+| P-02 | Journey result contract (§11.4) | No dataset/routing/ranking-config version (required by §11.3, §26.7); no per-leg evidence class, source or freshness (required by §25.3, §12.1); fare cannot be "unknown"; `confidence` values undefined | Add `dataset_version`, `routing_version`, `ranking_config_version`, `requested_at`; per leg `evidence_class`, `source_id`, `as_of`, `valid_until`; `cost.status` = `VERIFIED` / `ESTIMATED` / `UNKNOWN` with nullable min/max when unknown; define the `confidence` enum | Approve |
+| P-03 | Data model (§10) | No entity for route variants, trip patterns or diversions (confirmed in D-16); no stop alias or transliteration table (§25.4, D-13); no city/network entity (§4.3, Appendix D); no transfers table (§11.2); no fare zones although `fare_rules` refers to them | Add `networks`, `route_variants` / `trip_patterns` / `route_diversions`, `stop_aliases` (localized name, script, source, review state), `transfers` (validated connectors and minimum transfer time), `fare_zones`; resolve the polymorphic references in §30 before `DATABASE_SPEC.md` | Approve direction |
+| P-04 | API (§12) | No place/stop search (a core requirement), preferences, consent, account export/deletion (promised in §14.2), authentication, offline packages, or notification registration endpoints | Add `GET /api/v1/places/search`, `GET/PUT /api/v1/me/preferences`, `GET/PUT /api/v1/me/consents`, `GET /api/v1/me/export`, `DELETE /api/v1/me`, `GET /api/v1/offline/packages` (Pro), `POST /api/v1/devices`; authentication endpoints follow the provider choice. Guest-first rules unchanged | Approve |
+| P-05 | Safety reports (D-30) | Guest-accessible critical safety reporting is confirmed but nowhere specified: no definition, escalation, monitoring statement or abuse design | Define the categories; require a visible statement that reports are not monitored and the app is not an emergency service; promise no delivery, dispatch or response until an owner-approved escalation process exists; rate-limit guests; no public display before moderation; no raw location stored | **Yes:** who monitors, what escalation exists, whether the category is enabled before a backend exists |
+| P-06 | Ranking policies (§26.3, §26.6) | Unknown-fare handling and duplicate-winner handling are TBD, but FR-004 is MUST | (a) Options with an unknown fare are excluded from the Economic ranking but may appear as an unranked alternative marked "fare unknown"; (b) an itinerary that wins several rankings is shown once with several labels, and another label is filled only by a feasible, materially different itinerary | **Yes:** choose (a)/(b) or alternatives |
+| P-07 | Referral (D-35) | "Completed journey search" needs searches tied to an identity, conflicting with anonymous `journey_searches` (§10, §14.2); easy to farm | Define it as a server-validated search returning at least one feasible option on a validated network, once per referred account; store only a flag and timestamp on the referral record; consider requiring one further action (for example opening a journey detail) before credit | **Yes** |
+| P-08 | Privacy and legal checklist (§14, D-57, D-61) | Only "Tunisian data-protection requirements" is named | Name the applicable framework for counsel to confirm: Organic Law No. 2004-63 on personal data protection and the national data-protection authority (INPDP), including rules on transfers abroad; assess the hosting region (D-49) against it; add consumer-protection and advertising rules to the D-61 checklist | Approve inclusion in the checklist |
+| P-09 | Seasonal timetables (D-16, TUM-P0-007) | No mention of seasonal or event-based schedule variants | Detect and model variants such as Ramadan, school-term, summer/winter timetables and public holidays through calendar exceptions or separate feeds; verify per dataset; show the validity period | Approve |
+| P-10 | Commercial use (D-69, D-50, D-42) | Pro and ads make the product commercial | Before Pro or ads: verify data licences allow commercial use and redistribution in offline packages (TUM-P0-004); verify map/tile provider terms for offline caching and paid-app use; check billing and payout feasibility for a Tunisia-based publisher | Approve |
+| P-11 | Tests (§19) | No tests for the ranking firewall, API contract conformance, offline package integrity, or consistency of the evidence vocabulary | Add: ads and entitlements cannot change the candidate set or order; responses conform to the OpenAPI schema; offline packages carry version, hash and age; one evidence vocabulary across API and UI | Approve |
+| P-12 | Document structure (§21, §31, §32, §33, Appendix C) | Decisions are listed in six places; §31 lists 25 documents, three that gate work do not exist, and `DEVELOPMENT_ROADMAP.md` would duplicate `docs/MASTER_ROADMAP.md` | Make the Decision Register the single decision source; later turn §32, §33 and Appendix C into stubs; limit §31 to `JOURNEY_ENGINE_SPEC.md`, `DATABASE_SPEC.md`, `DATA_INGESTION_SPEC.md` and `SECURITY_PRIVACY_SPEC.md`. Keep section numbers stable until nothing cites them | Approve |
+| P-13 | Pilot scope (D-63 vs roadmap) | The roadmap proposes a read-only, rail-only Greater Tunis pilot on 2020–2021 SNCFT data, while D-63 prioritizes buses and metro | Treat the rail-only pilot as Phase 0 feasibility only and leave D-63 unchanged for Phase 1 | **Yes** |
 

@@ -2,7 +2,7 @@
 
 **Purpose:** Shared operating rules for every AI assistant or coding agent working on this repository.  
 **Owner:** Human product owner.  
-**Project baseline:** `SDD_Tunisia_Mobility_Platform.md` (v0.8) and `Tunisia_Mobility_Decision_Register.md` (v0.7).  
+**Project baseline:** `SDD_Tunisia_Mobility_Platform.md` (v0.9) and `Tunisia_Mobility_Decision_Register.md` (v0.8).  
 **Working style:** One task, one accountable agent, one clear handoff, one continuously maintained roadmap.  
 **Cost policy:** Free tools and free tiers only. Never create spend.
 
@@ -38,10 +38,12 @@ Use this precedence order when instructions or documents appear to conflict:
 
 The current discovery baseline is:
 
-- `SDD_Tunisia_Mobility_Platform.md` — SDD v0.8 (single active SDD)
-- `Tunisia_Mobility_Decision_Register.md` — Decision Register v0.7
+- `SDD_Tunisia_Mobility_Platform.md` — SDD v0.9 (single active SDD)
+- `Tunisia_Mobility_Decision_Register.md` — Decision Register v0.8
 
-The v0.3 files under `docs/archive/` are superseded reference copies, not active baselines.
+SDD section 34 lists **PROPOSED** additions (P-01 to P-13). They are not requirements and not decisions until the owner approves them; do not implement or cite them as confirmed.
+
+Everything under `docs/archive/` (v0.3 files, SDD v0.8, register v0.7) is a superseded reference copy, not an active baseline.
 
 If these files are stored under `docs/` or renamed by the owner, locate the latest approved revision. Do not assume a newer revision exists merely because an agent created one.
 
@@ -116,8 +118,8 @@ Maintain these files throughout the project:
 |---|---|---|
 | `docs/MASTER_ROADMAP.md` | Single master execution plan, status, dependencies and next TODO | Update after every task, including blocked/research/documentation tasks |
 | `docs/AI_HANDOFF_LOG.md` | Append-only record of what each AI did and what the next AI must do | Append one entry at every task handoff |
-| `Tunisia_Mobility_Decision_Register.md` (v0.7) or its approved successor | Product decisions, delegated choices and TBDs | Update only when there is new evidence or explicit owner approval |
-| `SDD_Tunisia_Mobility_Platform.md` (v0.8) or its approved successor | Product/system requirements baseline | Update only through documented, approved revision control |
+| `Tunisia_Mobility_Decision_Register.md` (v0.8) or its approved successor | Product decisions, delegated choices and TBDs | Update only when there is new evidence or explicit owner approval |
+| `SDD_Tunisia_Mobility_Platform.md` (v0.9) or its approved successor | Product/system requirements baseline | Update only through documented, approved revision control |
 | `docs/adr/` | Technical Architecture Decision Records | Create an ADR for consequential technical decisions before locking them |
 
 If the roadmap or handoff log does not exist, create it using the templates supplied with this instruction kit. Do not create duplicate roadmaps under different names.
@@ -221,7 +223,7 @@ If the product changes after this check, verify the current official plan page a
 
 ## 8. Product-specific non-negotiable constraints
 
-These rules come from the approved SDD baseline (v0.8, which consolidates the v0.3 requirements). They must be preserved in code, tests, documentation and UI.
+These rules come from the approved SDD baseline (v0.9, which consolidates the v0.3 requirements). They must be preserved in code, tests, documentation and UI.
 
 ### Passenger and transport truth
 
@@ -507,7 +509,7 @@ The recommended first task is:
 **TUM-P0-001 — Repository and source-of-truth audit**
 
 - Inspect repository files and Git state.
-- Confirm the active SDD (v0.8) and decision register (v0.7) are present and are the current approved baseline.
+- Confirm the active SDD (v0.9) and decision register (v0.8) are present and are the current approved baseline.
 - Create/verify `docs/MASTER_ROADMAP.md`, `docs/AI_HANDOFF_LOG.md` and `docs/adr/`.
 - Identify missing required documents; do not fabricate them.
 - Record the current state and nominate exactly one next TODO.

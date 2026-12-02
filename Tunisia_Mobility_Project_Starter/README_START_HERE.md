@@ -3,8 +3,8 @@
 **Status: DISCOVERY IN PROGRESS.** The owner has authorized modular mobile UI coding with clearly labeled placeholders while transport-data research continues. Real transport facts, integrations, production routing and public rollout remain behind the Phase 0 evidence and review gate.
 
 ## Core files
-- `SDD_Tunisia_Mobility_Platform.md` — single current SDD v0.8 and owner-approved direction.
-- `Tunisia_Mobility_Decision_Register.md` — confirmed choices, adopted defaults and evidence/legal TBDs.
+- `SDD_Tunisia_Mobility_Platform.md` — single current SDD v0.9 and owner-approved direction (section 34 holds PROPOSED items awaiting approval).
+- `Tunisia_Mobility_Decision_Register.md` (v0.8) — confirmed choices, adopted defaults and evidence/legal TBDs.
 - `dashboard.html` — local dashboard; open directly or use `start_todo_board.bat`.
 - `docs/MASTER_ROADMAP.md` and `docs/AI_HANDOFF_LOG.md` — project plan and handoffs.
 - `docs/research/TUM-P0-002_CANDIDATE_AREA_READINESS.md` — preliminary evidence review for the four rollout areas and the five named transport apps/services.
@@ -15,4 +15,4 @@
 - `prototypes/native-journey-preview-sdk57/` — isolated Android-first Expo Go prototype; install its dependencies with `npm install`, then run `npx expo start` and scan the QR code in Expo Go. No live transport data is connected.
 - `AGENTS.md` and `CLAUDE.md` — working rules.
 
-Discovery remains in progress. D-06 is confirmed as feature-based Option C. Public catalog metadata for candidate datasets has been reviewed, but actual data-file inspection is blocked by download timeouts; no rollout area is certified ready. The original native visual prototype remains separate and untouched while `apps/mobile/` is built. Dashboard checklist marks reset on reload.
+Discovery remains in progress. Passenger-report classification (D-30, formerly cited as D-06) is confirmed as feature-based Option C. Current status, evidence and the next task are in `docs/MASTER_ROADMAP.md`; no rollout area is certified ready and no dataset is cleared for public use. The original native visual prototype remains separate and untouched while `apps/mobile/` is built. Dashboard checklist marks reset on reload.

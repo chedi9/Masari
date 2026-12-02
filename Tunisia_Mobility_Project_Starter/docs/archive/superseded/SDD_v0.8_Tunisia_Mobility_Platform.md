@@ -1,3 +1,5 @@
+> **SUPERSEDED — do not use as a baseline.** This is SDD v0.8 (3 November 2026), archived on 26 November 2026 when v0.9 replaced it. The active document is [`SDD_Tunisia_Mobility_Platform.md`](../../../SDD_Tunisia_Mobility_Platform.md).
+
 # Tunisia Mobility Platform — Software Design Document
 
 **Document ID:** TUM-SDD-001  

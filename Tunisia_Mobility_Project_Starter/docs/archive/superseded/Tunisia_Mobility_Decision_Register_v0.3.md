@@ -1,3 +1,5 @@
+> **SUPERSEDED — do not use as a baseline.** Historical v0.3 copy. The active documents are [`SDD_Tunisia_Mobility_Platform.md`](../../../SDD_Tunisia_Mobility_Platform.md) and [`Tunisia_Mobility_Decision_Register.md`](../../../Tunisia_Mobility_Decision_Register.md).
+
 # Tunisia Mobility Platform — Decision Register
 
 **Version:** 0.3  

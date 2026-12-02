@@ -1,7 +1,7 @@
 # Tunisia Mobility Platform — Master Roadmap
 
-**Roadmap version:** 0.8 — ENG-001 typecheck evidence and roadmap consistency fixes  
-**Product baseline:** Active SDD v0.8 and Decision Register v0.7  
+**Roadmap version:** 0.9 — SDD v0.9 baseline; stale `gemini/` copy removed  
+**Product baseline:** Active SDD v0.9 and Decision Register v0.8  
 **Date:** 26 November 2026  
 **Owner:** Human product owner  
 **Cost rule:** Zero spend unless explicitly changed by the owner.
@@ -73,7 +73,7 @@ The source-code audit is recorded in `docs/CODE_AUDIT_REMEDIATION.md`. These eng
 | TUM-ENG-002 | Safe GTFS import and data validation | P0 | BACKLOG | Data engineer | Existing importer/schema review | Reversible import, feed validation report, and last-known-good database preserved on failure. |
 | TUM-ENG-003 | GTFS calendars, stop identity and fare correctness | P0 | BACKLOG | Data engineer | ENG-002 | Service-date/exception correctness, ambiguous-stop handling and per-result fare or explicit unknown. |
 | TUM-ENG-004 | Journey-domain engine and deterministic ranking | P1 | BACKLOG | Routing engineer | ENG-003 | Tested direct journeys and real Economic/Fastest/Balanced ranking; transfers are a separately validated increment. |
-| TUM-ENG-005 | FastAPI data-backed vertical slice | P1 | BACKLOG | Backend engineer | ENG-002, ENG-003; SDD v0.8 | Versioned API contracts, source metadata, endpoint tests and modular domain boundaries. |
+| TUM-ENG-005 | FastAPI data-backed vertical slice | P1 | BACKLOG | Backend engineer | ENG-002, ENG-003; SDD v0.9 | Versioned API contracts, source metadata, endpoint tests and modular domain boundaries. |
 | TUM-ENG-006 | Connect mobile Journey and Explore | P1 | BACKLOG | Mobile engineer | ENG-005 | Typed API client; hardcoded sample records removed from normal flows; loading/empty/error/stale states. |
 | TUM-ENG-007 | Reports lifecycle and persistent preferences | P1 | BACKLOG | Backend + mobile engineers | ENG-005; privacy/security review for sensitive workflows | Server-persisted reports and preferences; moderation boundary; no false success. |
 | TUM-ENG-008 | Geospatial walking and multilingual stop search | P1 | BACKLOG | Geospatial engineer | Source/coverage validation; ENG-002 | Alias-aware stop search and routed pedestrian distance; straight-line estimates explicitly labeled. |
@@ -89,6 +89,7 @@ The source-code audit is recorded in `docs/CODE_AUDIT_REMEDIATION.md`. These eng
 - Complete privacy and qualified Tunisian legal review before persistent location collection.
 - Pro/offline entitlements remain TBD.
 - Real bus/metro/taxi/live data and public rollout require evidence and owner review.
+- SDD v0.9 section 34 (P-01 to P-13) is PROPOSED only. Owner decisions are needed on P-05 (safety-report handling), P-06 (ranking policies), P-07 (referral definition) and P-13 (rail-only pilot versus D-63) before the related work starts.
 
 ## Update log
 
@@ -101,6 +102,7 @@ The source-code audit is recorded in `docs/CODE_AUDIT_REMEDIATION.md`. These eng
 | 2026-11-20 | GPT-6 / GitHub repository review | TUM-ENG-AUDIT | Added a source-code audit remediation plan and a bounded engineering backlog. Corrected the roadmap's current next action and clarified that prior local route-query results are historical prototype evidence, not live service verification. | `docs/CODE_AUDIT_REMEDIATION.md`; static GitHub source inspection only; no code/runtime tests. |
 | 2026-11-20 | GPT-6 / GitHub repository tools | TUM-ENG-001 | Removed synthetic journey results and Explore sample routes; disabled simulated passenger-report submission; added explicit FR/AR availability and non-emergency disclaimers. Status REVIEW pending local validation. | JourneyHomeScreen.tsx; TransitExplorerScreen.tsx; PassengerReportsScreen.tsx; messages.ts; static source verification only. |
 | 2026-11-26 | Claude Code (Sonnet 5.5) | TUM-ENG-001 / roadmap | Ran mobile validation: `npm ci` and `npm install` fail with ERESOLVE; with `--legacy-peer-deps`, `npm run typecheck` exits 2 with one error (undeclared `react-native-safe-area-context`). Reset TUM-P0-005 DONE to REVIEW, corrected stale branch references, repaired this log table, updated AGENTS.md baseline. | Command output recorded in `docs/AI_HANDOFF_LOG.md` (2026-11-26 entry). |
+| 2026-11-26 | Claude Code (Sonnet 5.5) | SDD v0.9 / baseline | Published SDD v0.9 (corrections plus section 34 PROPOSED items) and Decision Register v0.8 (canonical ID D-30 for report classification); archived SDD v0.8 and register v0.7 under `docs/archive/superseded/`; removed the duplicate `gemini/` folder; updated `AGENTS.md`, README, manifest and dashboard labels. | `docs/AI_HANDOFF_LOG.md` (2026-11-26 SDD v0.9 entry). |
 
 ## Current task state
 

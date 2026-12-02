@@ -1,7 +1,7 @@
 # Tunisia Mobility Platform — Decision Register
 
-**Version:** 0.7 — owner-authorized placeholder-based coding in parallel with data discovery
-**Date:** 3 November 2026  
+**Version:** 0.8 — canonical ID D-30 assigned to passenger-report classification (26 November 2026); no other decision changed. Version 0.7 is archived under `docs/archive/superseded/`.
+**Date:** 26 November 2026 (v0.8); decisions dated 3 November 2026  
 **Status:** **DISCOVERY IN PROGRESS**  
 **Authority:** Product-owner selections and instructions supplied in the 3 November 2026 conversation take precedence over earlier repository snapshots.  
 **Repository baseline inspected:** `main` at `b40d641fc9285a992974fb57258a8bd06ad1403b`.
@@ -51,11 +51,11 @@ The project remains in product discovery and feasibility. On 3 November 2026, th
 | D-01b — Geographic coverage boundaries | **D — verified transport-service areas** | Confirmed. Coverage follows validated routes, stops, stations and service areas; do not imply blanket governorate coverage. Maintain readiness by launch area. |
 | Launch areas | **Greater Tunis, Sousse, Monastir and Sfax** | Confirmed in the prior project conversation; rollout order is D-01 above. |
 
-## D-06 — Passenger report classification: CONFIRMED (Option C)
+## D-30 — Passenger report classification: CONFIRMED (Option C) — cited as "D-06" in v0.5–v0.7
 
 The owner selected the recommended Option C on 3 November 2026. Guests can submit delays, missing vehicles, incorrect information, stop-condition reports and basic service observations. Accounts are required for photo/video evidence, detailed reports, report history and advanced community contributions. Critical safety reporting remains accessible without requiring account creation.
 
-**Identifier collision:** the repository's v0.3 register uses `D-06` for passenger-adjustable journey preferences (budget, time and walking distance), already recorded there as confirmed. The supplied current conversation uses `D-06` for passenger-report classification. Preserve both labels with their context until the owner assigns a canonical ID. Do not overwrite the journey-preference decision.
+**Identifier collision — resolved in v0.8:** the v0.3 register uses `D-06` for passenger-adjustable journey preferences (budget, time and walking distance), confirmed there and unchanged. The report-classification decision above was cited as `D-06` in v0.5–v0.7 and now carries the canonical ID `D-30` (the SDD §21 row for the guest/advanced contribution boundary). The assignment was made when the owner approved the SDD v0.9 plan on 26 November 2026 and can be reversed by the owner. Older records (roadmap, handoff log, owner checklist) that say "D-06 report classification" mean D-30; they are not rewritten.
 
 ## Other confirmed baseline decisions retained
 
@@ -64,7 +64,7 @@ The repository's inspected v0.3 SDD and register remain preserved unchanged unde
 - Tunisia-focused multimodal mobility platform; Android-first with future iOS path.
 - Arabic and French at launch; English may follow later.
 - Buses and metro are initial priorities; activate every mode/area only when data and quality are validated.
-- Guest-first core journey planning; D-06 report classification follows the confirmed feature-based Option C, with critical safety reporting accessible to guests.
+- Guest-first core journey planning; D-30 report classification follows the confirmed feature-based Option C, with critical safety reporting accessible to guests.
 - Hybrid official/community/consented GPS/operator data; preserve provenance and uncertainty.
 - Journey options include Economic, Fastest and Balanced/Recommended; passenger preferences are budget, time and walking distance.
 - Fare/source/date/confidence transparency; do not fabricate routes, live positions, schedules, fares, taxi availability or partner integrations.
@@ -97,7 +97,7 @@ The owner approved the **premium custom visual standard** for D-45. The supplied
 
 ## Recommended product defaults adopted at owner direction
 
-The owner's latest instruction selects the recommended Option C for D-06 passenger-report classification. This is now confirmed. Evidence, legal review, measurable thresholds and visual identity remain open.
+The owner's latest instruction selects the recommended Option C for passenger-report classification (D-30; cited as D-06 at the time). This is now confirmed. Evidence, legal review, measurable thresholds and visual identity remain open.
 
 | Topic | Adopted working default | Remaining validation |
 |---|---|---|

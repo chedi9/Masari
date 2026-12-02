@@ -1,3 +1,5 @@
+> **SUPERSEDED — do not use as a baseline.** This is Decision Register v0.7 (3 November 2026), archived on 26 November 2026 when v0.8 replaced it. The active document is [`Tunisia_Mobility_Decision_Register.md`](../../../Tunisia_Mobility_Decision_Register.md).
+
 # Tunisia Mobility Platform — Decision Register
 
 **Version:** 0.7 — owner-authorized placeholder-based coding in parallel with data discovery

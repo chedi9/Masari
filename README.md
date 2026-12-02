@@ -17,7 +17,6 @@ This repository contains the Masari transportation app, including project docume
 - `Tunisia_Mobility_Documentation_Package.zip` — downloadable mobility documentation package
 - `Tunisia_Mobility_Project_Starter` — starter project resources
 - `data` — project data
-- `gemini` — Gemini-related implementation or resources
 - `test scripts` — scripts used for testing and experimentation
 
 ## 🚀 Getting Started
