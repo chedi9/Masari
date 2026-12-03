@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>MASARI — Central Node App Icon</title>
+  <rect width="512" height="512" rx="112" fill="#111519"/>
+  <g transform="translate(42 52) scale(.84)" fill="none" stroke="#F8F4EF" stroke-width="48" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 222 L207 91 Q220 78 239 78 H290"/>
+    <path d="M326 124 L429 226"/>
+    <path d="M137 303 L256 184 L375 303"/>
+  </g>
+  <path d="M256 333 L294 371 L256 409 L218 371 Z" fill="#FF5108"/>
+</svg>

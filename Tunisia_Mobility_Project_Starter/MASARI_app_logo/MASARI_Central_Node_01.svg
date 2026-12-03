@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="420" viewBox="0 0 512 420">
+  <title>MASARI — Central Node 01</title>
+  <desc>Three rounded charcoal strokes forming an upward route symbol, anchored by a signal-orange central diamond.</desc>
+  <g fill="none" stroke="#111519" stroke-width="48" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 222 L207 91 Q220 78 239 78 H290"/>
+    <path d="M326 124 L429 226"/>
+    <path d="M137 303 L256 184 L375 303"/>
+  </g>
+  <path d="M256 272 L301 317 L256 362 L211 317 Z" fill="#FF5108"/>
+</svg>

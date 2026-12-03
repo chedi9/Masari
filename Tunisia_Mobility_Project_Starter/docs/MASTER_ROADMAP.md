@@ -1,6 +1,6 @@
 # Tunisia Mobility Platform — Master Roadmap
 
-**Roadmap version:** 0.18 — TUM-P0-004 evidence view and project dashboard refreshed
+**Roadmap version:** 0.20 — interactive OpenStreetMap preview added to the dashboard
 **Product baseline:** Active SDD v0.9 and Decision Register v0.8  
 **Date:** 3 December 2026
 **Owner:** Human product owner  
@@ -17,7 +17,7 @@
 - **Current phase:** Phase 0 — discovery and feasibility, with an owner-authorized data-independent mobile coding stream.
 - **Status marker:** **DISCOVERY IN PROGRESS**.
 - **Implementation gate:** Modular mobile UI, navigation, localization, accessibility and data-independent interactions may proceed with clearly labeled placeholders. Real transport records, service claims and production routing remain evidence-gated.
-- **Latest audit (`TUM-P0-001`, 3 Dec 2026):** `REVIEW` — active baseline (`SDD_Tunisia_Mobility_Platform.md` v0.9, `Tunisia_Mobility_Decision_Register.md` v0.8, `AGENTS.md`, `CLAUDE.md`) and `docs/adr/` (`ADR-0001` ACCEPTED) verified; `.git/` resides in parent directory `../.git` (`main` at `7438657ff7e552b7a245f31f7471c6be72d33b11`). `dashboard.html` has been refreshed to match the v0.9/v0.8 baseline, task statuses, engineering stream and rights audit; `FILE_INVENTORY.txt` remains an older snapshot.
+- **Latest audit (`TUM-P0-001`, 3 Dec 2026):** `REVIEW` — active baseline (`SDD_Tunisia_Mobility_Platform.md` v0.9, `Tunisia_Mobility_Decision_Register.md` v0.8, `AGENTS.md`, `CLAUDE.md`) and `docs/adr/` (`ADR-0001` ACCEPTED) verified; `.git/` resides in parent directory `../.git` (`main` at `7438657ff7e552b7a245f31f7471c6be72d33b11`). Dashboard matches the active baseline, task statuses, engineering stream, rights audit and MASARI Central Node identity; it embeds a labeled, attributed OpenStreetMap preview for central Tunis. `FILE_INVENTORY.txt` remains an older snapshot.
 - **Active engineering task:** TUM-ENG-001 — REVIEW; merged into `main`; clean `npm ci` and `npm run typecheck` pass (2 Dec 2026); Android FR/AR review NOT RUN.
 - **TUM-P0-004:** Owner directed project work to proceed and will contact operators in person. Applicable rights remain unverified in the records; this owner direction is authorization to continue work, not proof of license coverage.
 - **Gate status:** **NOT APPROVED FOR EXIT**. TUM-P0-012 remains the formal gate-review task after blockers are addressed and owner review is obtained.
@@ -99,6 +99,8 @@ The source-code audit is recorded in `docs/CODE_AUDIT_REMEDIATION.md`. These eng
 | Date | Agent/tool | Task | Summary | Evidence |
 |---|---|---|---|---|
 | 2026-12-03 | Codex | TUM-P0-004 / dashboard refresh | Replaced the stale dashboard with responsive overview, roadmap task filters, source-level rights evidence, and a technical local import/query flow. Synchronized catalog IDs/dates and current statuses; kept P0-004 IN_PROGRESS with rights UNVERIFIED under owner authorization to proceed. | `dashboard.html`; `docs/research/TUM-P0-004_DATA_LICENSE_AUDIT.md`; HTML parser, inline JavaScript syntax and `git diff --check` results recorded in the handoff log; rendered browser preview NOT RUN. |
+| 2026-12-03 | Codex | Dashboard branding | Integrated the owner-created MASARI Central Node app icon and favicon; aligned the dashboard highlight color to the logo orange; included the source logo folder in the repository. | `dashboard.html`; `MASARI_app_logo/`; owner correction and local asset inspection recorded in `docs/AI_HANDOFF_LOG.md`. |
+| 2026-12-03 | Codex | Dashboard map preview | Replaced the decorative network with an interactive OpenStreetMap embed centered on central Tunis, visible by default, with on-page attribution, tile-policy link, and a no-coverage disclaimer. This dashboard-only preview does not select the production app map provider. | Official OSM embed guidance and [tile usage policy](https://operations.osmfoundation.org/policies/tiles/); `dashboard.html`; online-only behavior and validation recorded in `docs/AI_HANDOFF_LOG.md`. |
 | 2026-12-03 | Codex | Dashboard / engineering publish | Pushed reviewed dashboard, roadmap/handoff, licensing and privacy research, and TUM-ENG-002/003 code/tests to `origin/main` at `109d068`; follow-up copy correction and publish record pushed at `fdff963`. Excluded the unrelated logo bundle and generated Python caches. No transport dataset was published. | Both pushes succeeded; `git ls-remote origin refs/heads/main` confirmed final remote `fdff963555b1231b2516ceeda2d679f04a8a2fc9`; static dashboard checks passed; browser preview NOT RUN. |
 | 2026-11-17 | GitHub repository review | TUM-P0-012 | Prepared gate review; summarized evidence, blockers and proposed rail-only boundaries; owner approval not claimed. | Existing roadmap/handoff and research records. |
 | 2026-11-17 | GitHub research and repository tools | TUM-P0-004 | Added source-by-source licensing audit; retained OTL labels as unverified rights evidence; marked task blocked pending primary terms and owner action. | `docs/research/TUM-P0-004_DATA_LICENSE_AUDIT.md`; official catalog/license links. |
