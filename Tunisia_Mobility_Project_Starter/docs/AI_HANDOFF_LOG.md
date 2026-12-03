@@ -432,3 +432,18 @@ Use the owner-created MASARI Central Node icon in `MASARI_app_logo/` as the dash
 
 ### Copy-ready next-agent prompt
 In the project repository, verify that the default dashboard overview embeds a real interactive OpenStreetMap view centered on central Tunis, displays `© OpenStreetMap contributors`, links the official tile policy, labels the view online-only and explicitly disclaims transport coverage. Verify the MASARI Central Node app icon/favicon references and include `MASARI_app_logo/` assets. Run local HTML/inline-JS/source-reference checks and `git diff --check`; do not download tiles, prefetch/offline-cache them, add paid APIs, or treat this dashboard embed as the passenger-app provider decision. Commit/push reviewed files and verify `origin/main`. TUM-P0-004 still requires owner-provided rights evidence.
+
+## 2026-12-03 — Map and MASARI brand publish confirmation — Codex
+- **Status:** REVIEW NEEDED (changes pushed; embedded map was not visually inspected in a browser)
+- **Goal:** Put a real map and the owner's MASARI mark in the dashboard's default view and publish the changes.
+- **Work completed:** The overview now uses OSM's official interactive embed around central Tunis, keeps OSM attribution and policy/report links visible, notes internet dependence and explicitly disclaims transport coverage. The MASARI Central Node app icon is used in the header and favicon; the page accent uses the logo orange. All supplied source assets in `MASARI_app_logo/` were committed. Commit `bf6e6718764ef2324f8409eb0fb8a34792b4bda9` was pushed and the remote `main` ref verified.
+- **Files changed:** `dashboard.html`, `docs/MASTER_ROADMAP.md` (v0.20), `docs/AI_HANDOFF_LOG.md`, all files in `MASARI_app_logo/`.
+- **Tools/commands used:** Official OSM policy/embed pages; local Python HTML/task/map/link checks and SVG XML parse; Node inline JS syntax check; `git diff --cached --check`; explicit `git add`; `git commit`; `git push origin main`; `git ls-remote origin refs/heads/main`.
+- **Validation and evidence:** Static checks passed for one iframe to `www.openstreetmap.org/export/embed.html`, visible contributor credit, tile-policy link, online-only/no-coverage labels, local icon/favicon assets, 22 task cards and expected statuses (5 done, 4 review, 2 partial, 1 in progress, 10 backlog); HTML tokenized; inline JS syntax and diff check passed. Remote ref returned `bf6e6718764ef2324f8409eb0fb8a34792b4bda9`. Browser-rendered map check NOT RUN.
+- **Decisions:** Dashboard-only OpenStreetMap preview is owner-requested. Production passenger-app map provider remains TBD in TUM-P0-005.
+- **Known risks or limitations:** OSM embed requires internet and follows OSMF tile policy; availability is best effort without an SLA. No live map screenshot was obtained. TUM-P0-004 rights remain unverified despite owner authorization to proceed.
+- **Next TODO:** Product owner to add official operator/source permission details and direct SNCFT URL/version coverage to the TUM-P0-004 audit after in-person contact.
+- **Suggested next agent:** Product owner, followed by data-rights reviewer.
+
+### Copy-ready next-agent prompt
+Continue TUM-P0-004 only. Read the current roadmap (v0.20), audit and handoff. The dashboard/branding/map work is pushed to `origin/main` at `bf6e671`; the displayed OSM map is only a visual preview and does not establish product coverage or approve the passenger-app map provider. Record official license terms, exact source/resource/version coverage and attribution obtained by the owner, including direct SNCFT GTFS URL coverage. Update audit and roadmap, append a handoff; do not contact operators, publish transport datasets, claim clearance without evidence, or use paid services.
