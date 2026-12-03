@@ -477,3 +477,18 @@ Continue internal project work under the owner's explicit authorization to proce
 
 ### Copy-ready next-agent prompt
 Continue TUM-P0-004 in the Tunisia Mobility repository. Read `AGENTS.md`, roadmap v0.22, `docs/research/TUM-P0-004_DATA_LICENSE_AUDIT.md` and the latest handoff. The dashboard now has an eight-row filterable rights ledger and scope diagram; source rights remain UNVERIFIED and local work may continue under owner direction. Record owner-provided official license clauses, dates, attribution and exact resource/version coverage for TRANSTU, SNTRI and national stop data, and official linkage for direct SNCFT `https://gps.sncft.com.tn/gps/gtfs_ALL.ZIP`. Update the audit/roadmap and append a handoff. Do not infer rights from availability/OTL labels or mark sources verified without evidence; do not publish datasets, contact operators on the owner's behalf, or use paid services.
+
+## 2026-12-03 — TUM-P0-004 dashboard visual correction — Codex
+- **Status:** PARTIAL (dashboard render and search interaction verified; rights evidence still open)
+- **Goal:** Complete visual QA of the new evidence cockpit and publish the correction.
+- **Work completed:** Browser inspection found missing component styles and duplicate legacy source cards. Added responsive cockpit styling for the evidence cards, SVG scope diagram, controls and table; removed duplicate legacy cards. Rendered the dashboard at `http://127.0.0.1:8765/dashboard.html`; inspected overview and Data & rights views. Entering `TRANSTU` returned exactly 1/8 records. Roadmap advanced to v0.23.
+- **Files changed:** `dashboard.html`, `docs/MASTER_ROADMAP.md`, this handoff entry.
+- **Tools/commands used:** Local `python -m http.server 8765 --bind 127.0.0.1`; Codex in-app browser accessibility tree and screenshots; live search interaction; Python `HTMLParser`/record assertions; Node `--check`; `git diff --check`; Git status/diff.
+- **Validation and evidence:** Browser render confirmed aligned snapshot cards, readable scope diagram and single rights ledger; search behavior verified with a 1/8 result. Static HTML/JS and diff checks pass. OSM iframe attribution remains visible. No transport data was downloaded or published.
+- **Decisions:** No product/legal decision changed; rights remain UNVERIFIED. Owner-authorized internal development is recorded separately.
+- **Known risks or limitations:** Source-specific legal terms are still absent. Local visual inspection does not validate every viewport or accessibility combination. Untracked logo ZIP and generated Python caches remain untouched.
+- **Next TODO:** Product owner to supply the exact official terms and artifact/version linkage for TRANSTU, SNTRI, National Stop Registry and direct SNCFT feed; then update audit and reassess TUM-P0-004 acceptance.
+- **Suggested next agent:** Product owner for source evidence; repository engineer to record it after receipt.
+
+### Copy-ready next-agent prompt
+Continue TUM-P0-004 only. Read `AGENTS.md`, roadmap v0.23, licensing audit and latest handoff. Dashboard evidence cockpit visual QA passed in the local browser; search `TRANSTU` returned 1/8. Rights remain unverified for all sources because operator/official terms are not yet linked to exact resource versions, especially direct SNCFT `gtfs_ALL.ZIP`. Record exact terms, attribution and artifact coverage supplied by the product owner, update audit/roadmap, and append a handoff. Do not claim clearance from catalog OTL labels or public availability; do not publish datasets, contact operators for the owner, or use paid services.
